@@ -46,3 +46,11 @@ Accessed 17 December 2026 unless noted. Many sources are secondary (blogs, recru
 - 3Blue1Brown, *Essence of Linear Algebra*: https://www.3blue1brown.com/topics/linear-algebra
 - Karpathy, *Neural Networks: Zero to Hero*: https://karpathy.ai/zero-to-hero.html
 - Kleppmann, *Designing Data-Intensive Applications* (paid book)
+
+## Master's admissions, 2027 (added 17 December 2026)
+- Osaka University, English-taught master's, October 2027 guideline: https://www.eng.osaka-u.ac.jp/wp-content/uploads/2026/08/2027-10_eng_guideline2_MC.pdf
+- Kyushu University, graduate admissions: https://eng.kyushu-u.ac.jp/en/admissions/graduate-admissions/
+- Tsukuba, Systems & Information Engineering: https://eng.ap-graduate.tsukuba.ac.jp/course/sie/
+- Hokkaido University, MEXT university recommendation 2027: https://eprogram.eng.hokudai.ac.jp/e3/images/documents/Guidline_SS_DDP_MEXT/MEXT_Uni_guidelines2027.pdf
+- APS certificate timeline (secondary): https://www.shiksha.com/studyabroad/study-in-germany-aps-certificate-processing-explained-articlepage-159569
+- dMAT requirement (secondary): https://galvanizetestprep.com/blogs/germany-dmat-and-aps-requirements/

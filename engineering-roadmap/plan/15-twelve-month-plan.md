@@ -90,10 +90,14 @@ Calendar: Month 1 = January 2027.
 
 The facts [E]: the MEXT research-student round **for 2027 entry closed on 15 May 2026**. The 2028 round in India will probably open around April–May 2027 (inferred from the 2026 window; not yet announced). It needs a research plan and works best with a professor already in contact. The age limit is under 35, so you have many rounds left.
 
-The trade-off [R]:
+**Applying during 2027 is still possible.** What has closed is *starting in 2027 on the MEXT embassy scholarship*. Two different things can happen in 2027:
+
+- **Apply in 2027 to start in October 2027:** Germany's winter semester (application deadlines are typically in spring–summer 2027; Indian applicants need an APS certificate first, and some engineering applicants now need the dMAT test as well) and Japanese English-taught master's programmes with October 2027 intake (Osaka, Kyushu, Tsukuba and others have published 2027 guidelines). These are mostly **self-funded**. University-recommended MEXT places exist, but their internal deadlines often fall in late 2026, so check each one.
+- **Apply in 2027 to start in 2028:** the MEXT embassy round (around April–May 2027) and Germany's winter 2028 intake. This is option A below.
 
 | Option | Pros | Cons |
 |---|---|---|
+| **0. Start in October 2027 (self-funded or a university scholarship)** | Fastest route to a master's | Application work (IELTS, APS, SOP, recommendation letters) would replace most study in January–April. You would leave your job within about 9 months with no SDE II switch, and the costs are significant unless you win a scholarship. |
 | **A. Apply to MEXT for 2028 entry (April 2027 application)** | Earliest funded route; robotics-strong Japanese labs | Leaves about 3 months to write a credible research plan and contact professors. Conflicts with switching to SDE II, because you would leave a new job within about a year. |
 | **B. SDE II first, apply for 2029 entry (2028 application)** | A stronger profile (more experience, projects, Japanese around N4). Projects C and D give your research plan real substance. | You start your master's at about 27. |
 | C. Germany (TU Munich, RWTH, KIT, and others) for winter 2028 | Low tuition, English programmes, a clear route to a Blue Card | German is useful for living there and for many jobs, which would change the language plan |
