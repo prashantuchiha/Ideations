@@ -29,7 +29,7 @@ Likelihood (L) and Impact (I): 1–5.
 - **Q-S2:** Are you comfortable with the proof-of-concept scene being *non-canon* (a test scene), so as not to burn real story beats?
 
 ### Research still to do (next pass)
-- **Q-L1:** Read the actual licence text for: NVIDIA Open Model License (SANA), Animagine XL 4.0, Illustrious-XL latest, Neta Lumina, MangaNinja, ColorFlow, Cobra, DiffSensei/MangaZero, StoryDiffusion, SAM 2, DWPose, DINOv2. Record a snapshot of each in `docs/licences/`.
+- **Q-L1:** ~~Read licence texts~~ **Mostly done (pass 2, 2026-12-17)**, see `docs/licences/licence-register.md`. **Remaining:** full NVIDIA OML text, the Gemma Terms of Use (SANA/Neta Lumina text encoder), the Lumina-Image-2.0 upstream licence, the MangaNinja and DiffSensei HF weight cards, PixArt-α base (for Cobra), MMPose per-model weight licences, and the Anime2Sketch weights.
 - **Q-L2:** Full text of the current WEBTOON CANVAS Community Policy and Uploading Guidelines. Current Tapas policy date and wording.
 - **Q-L3:** Copyright status of AI-assisted works in **India** (and Korea, if publishing there). Ask a qualified lawyer before monetising.
 - **Q-D1:** AI-Hub (Korea) webtoon-related datasets: availability to non-Korean individuals and terms for derived weights.

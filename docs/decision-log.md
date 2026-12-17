@@ -35,6 +35,14 @@ Your acceptance turns *Proposed* into *Accepted*. Revisit when new evidence arri
 **Decision:** No knowledge-graph database. Use `facts.yaml` event logs + a fold function + embedding retrieval.
 **Falsify:** continuity queries needed in practice that can't be answered in < 50 lines of code.
 
+### D-010 · 2026-12-17 · Proposed
+**Decision:** Licence rules for the two lanes (see `licences/licence-register.md`). The licence text governs over card prose. On a tag/file conflict the stricter one wins. No licence = no permission. Upstream terms are inherited.
+**Effects of applying it (pass 2):**
+- **Into production:** Animagine XL 4.0, PixArt-Σ 0.6B, SANA 0.6B/1.6B (subject to Gemma encoder terms), Neta Lumina, Cobra (reference colouring), SAM 2, DINOv2, DWPose, IP-Adapter (non-FaceID), ControlNet-Union-SDXL.
+- **Confirmed research-only:** MangaNinja, ColorFlow, DiffSensei, Magi, OpenPose, Illustrious (no licence text).
+- **Consequence:** the sub-600M track (D-005) gains a real production path. PixArt-Σ 0.6B is a candidate for local inference on the 4 GB laptop.
+**Falsify / revisit:** any card or licence change, or legal advice to the contrary.
+
 ### D-009 · 2026-12-17 · Proposed
 **Decision:** "Local studio, rented engine." The laptop (GTX 1650 Ti 4 GB, 7.8 GB RAM) runs Krita, Blender, studio-core, small models, SD1.5 roughs and the small training projects. Production-quality generation and all LoRA training run on an on-demand rented GPU (RTX 4090-class) via remote ComfyUI, which Krita AI Diffusion connects to as a Custom Server.
 **Alternatives:** (a) everything local on SD1.5: quality ceiling too low for the brief; (b) buy hardware now: premature before the proof of concept; (c) hosted image APIs: reproducibility, ToS and licence lanes are harder.

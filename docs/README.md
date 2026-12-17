@@ -22,7 +22,7 @@ re-checked against the official model card before any commercial use. None of th
 |---|---|---|
 | 1 | [Executive summary and feasibility](research/00-executive-summary.md) | Draft v1 |
 | 2 | [Manhwa production workflow](research/01-production-workflow.md) | Draft v1 |
-| 3–4 | [Literature review and model landscape](research/02-literature-and-model-landscape.md) | Draft v1 (licences partly verified) |
+| 3–4 | [Literature review and model landscape](research/02-literature-and-model-landscape.md) | Draft v2 (licence pass 2 applied) |
 | 5 | [Recommended model stack and small-model investigation](research/03-recommended-stack.md) | Draft v1. Hardware-dependent parts pending. |
 | 6–7 | [Dataset licensing and preprocessing pipeline](research/04-data-strategy.md) | Draft v1 |
 | 8 | [Training and post-training strategy](research/05-training-strategy.md) | Draft v1. Configs pending hardware and proof-of-concept results. |
@@ -37,5 +37,6 @@ re-checked against the official model card before any commercial use. None of th
 | 17 | [Proof-of-concept plan](research/14-poc-plan.md) | Draft v1 |
 | 18 | [Risk register and open questions](research/15-risks-and-open-questions.md) | Draft v1 |
 | 19 | [References](research/16-references.md) | Draft v1 |
+| — | [Licence register](licences/licence-register.md) | Pass 2 snapshot, 2026-12-17 |
 | — | [Decision log](decision-log.md) | Living document |
 | — | [Experiment records](experiments/README.md) | Template only |

@@ -45,15 +45,17 @@ seriously: the more the problem is constrained, the less model capacity each ste
 4. **Many popular anime models carry licences that conflict with future monetisation.** This finding
    changes the plan the most:
    - NoobAI-XL prohibits commercialising model-generated products [V].
-   - Illustrious-XL is share-alike and "discourages" monetisation [V/U].
-   - SANA's weights are under the NVIDIA Open Model License with a *research-use* intent on the card [V/U].
+   - Illustrious-XL: the early release was share-alike and "discouraged" monetisation. The v1/v2 cards carry only a licence *tag*, with no licence text [V].
+   - MangaNinja (CC BY-NC 4.0) and ColorFlow (Tencent academic non-commercial licence) are research-only. DiffSensei's code has no licence at all [V].
+   - OpenPose models are under a CMU non-commercial licence. Use DWPose (Apache-2.0) instead [V].
    - FLUX.1 Kontext [dev] and FLUX.2 klein 9B weights are non-commercial [V].
    - InsightFace-based identity tools (InstantID, IP-Adapter-FaceID, PuLID) inherit non-commercial face-model weights [U, strongly indicated].
 
    **Permissive candidates do exist.** FLUX.2 klein 4B (Apache-2.0) [V], Z-Image (Apache-2.0, 6B) [V],
    the Qwen-Image family including Edit-2511 and Layered (Apache-2.0, ~20B) [V], SDXL base and
-   derivatives under CreativeML OpenRAIL++-M such as Animagine XL 4.0 [V/U]. Neta Lumina (official card
-   says Apache-2.0, mirrors disagree) [U].
+   **Animagine XL 4.0** (OpenRAIL++-M, "without any modifications") [V], **Neta Lumina** (Apache-2.0 on the official card) [V],
+   **Cobra** (reference colouring, Apache-2.0) [V], plus SAM 2, DINOv2, DWPose, IP-Adapter and ControlNet-Union-SDXL (all Apache-2.0) [V].
+   Full register: [docs/licences/licence-register.md](../licences/licence-register.md).
 5. **"AI-generated art" has weaker copyright protection than human-made art.** The US Copyright Office
    (Part 2 report, 29 Jan 2025) requires human authorship. Prompts alone are generally insufficient.
    Human selection, arrangement and modification *can* be protected [V]. Your plan to take over
@@ -69,9 +71,11 @@ seriously: the more the problem is constrained, the less model capacity each ste
    PixArt-Σ reports SDXL-competitive text-to-image quality at 0.6B [P]. SANA ships 0.6B and 1.6B
    models [V]. Line-extraction networks run at tens of millions of parameters [K]. Your conditioning
    hypothesis is testable, and the plan tests it directly (experiments S1–S4 in [03](03-recommended-stack.md)).
-   **Caveat:** the best-researched small models (SANA, PixArt-Σ) are currently research-licensed. The
-   small-model track is therefore a *learning and research* track until a permissively licensed small
-   base is found or trained.
+   **Update after licence pass 2:** the best-researched small models are usable in the production lane after all.
+   **PixArt-Σ (0.6B)** is under CreativeML OpenRAIL++-M, the same licence as SDXL. **SANA (0.6B/1.6B)** is Apache-2.0 on its current cards,
+   and NVIDIA's Open Model License (on older tags) also allows commercial use. Their "intended for research purposes only"
+   wording is model-card boilerplate (the SDXL card has it too), not a licence term [V]. The small-model track can
+   therefore become a real production path if it wins the benchmark. It is not only a learning exercise.
 
 ## 4. Recommendations
 
@@ -141,3 +145,4 @@ Details: [10 §5–7](10-hardware-and-cost.md).
 | D-005 | Treat the sub-600M generator as a research track. Production uses whatever passes the benchmark. | Proposed |
 | D-006 | Deterministic-first for flats, lettering, layout and assembly | Proposed |
 | D-009 | Local studio (laptop) + rented GPU engine (remote ComfyUI) until a hardware upgrade | Proposed |
+| D-010 | Licence rules: the licence text governs over card prose; the stricter of tag/file wins; no licence = no permission | Proposed |

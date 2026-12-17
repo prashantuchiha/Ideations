@@ -24,7 +24,7 @@
 | Shading | img2img at low strength with depth and normal from Blender + palette-locked toning | production | Baseline. |
 | Lettering | Krita text tool + balloon templates (later: own placement script) | – | – |
 | Assembly | Own Python script (Pillow) | – | – |
-| Analysis tools | Depth Anything V2 **Small**, SAM 2 (licence to confirm), RTMPose | production | – |
+| Analysis tools | Depth Anything V2 **Small**, SAM 2, DWPose (all Apache-2.0) [V] | production | – |
 | Writing | Hosted Claude/GPT + Markdown/YAML story bible in git | – | – |
 
 **Where each piece runs (your GTX 1650 Ti 4 GB / 8 GB RAM, see [10 §7](10-hardware-and-cost.md)):**
@@ -41,7 +41,7 @@
 | Identity QA | Small **identity verifier**: DINOv2-S/SigLIP fine-tuned contrastively on your character crops | >1 character mix-up per 10 panels |
 | Line cleanup | **Small U-Net / pix2pix** (10–60M) trained on your own rough→clean pairs | Line cleanup > 20% of correction time |
 | Flat-region classifier | Small segmentation net assigning regions to palette slots | Manual flat assignment > 10 min/panel |
-| Colourisation | MangaNinja / ColorFlow / Cobra (if licences allow) or own LoRA on a DiT (MangaDiT recipe) | Deterministic flats + toning insufficient |
+| Colourisation | **Cobra** (Apache-2.0, 200+ references, PixArt-α based) in production. MangaNinja (CC BY-NC) and ColorFlow (academic non-commercial) only as research baselines. Or own LoRA on a DiT (MangaDiT recipe) | Deterministic flats + toning insufficient |
 | Editable layers | Qwen-Image-Layered (cloud or 24 GB) | Need to edit AI panels by layer |
 | Storyboard predictor | Fine-tuned small LLM on your own approved shot lists | Only after ≥300 approved shot-list examples exist |
 | Panel/balloon detector | YOLO-class model trained on Manga109-s + own data | Needed for dataset pipeline, and an ideal learning project |
@@ -72,7 +72,7 @@ model it.
 **Evidence against / risks:**
 - Small models fail on *rare* configurations: unusual angles, hands holding objects, dramatic foreshortening. These are exactly your hard benchmark cases.
 - Quality of *texture and painterly light* scales with capacity [K].
-- The permissively licensed small generative bases are scarce (SANA and PixArt-Σ are research-lane). SD1.5 (~0.86B U-Net, OpenRAIL-M) is the nearest production-lane option, slightly over budget.
+- ~~Permissive small bases are scarce~~ **Revised (licence pass 2):** PixArt-Σ 0.6B (OpenRAIL++-M) and SANA 0.6B (Apache-2.0 / NVIDIA OML, Gemma-2 encoder terms) are production candidates. With its text embeddings pre-computed, PixArt-Σ 0.6B is a plausible candidate for **local inference on your 4 GB GPU** [E, test in S1]. That would be the first quality generator that runs on your own laptop.
 
 ### 4.2 The six approaches you asked to compare
 
