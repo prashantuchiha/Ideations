@@ -58,3 +58,8 @@ Accessed December 2026. [V] = consulted in this pass. [K] = cited from backgroun
 
 ## Learning resources
 See [11 — ML curriculum](11-ml-curriculum.md) and [12 — Drawing curriculum](12-drawing-curriculum.md).
+
+## Hardware notes (added with laptop specs)
+- GTX 1650 Ti fp16 NaN/black-image case study — <https://pub.towardsai.net/my-4gb-gpu-kept-generating-black-images-fixing-it-led-to-a-2-faster-stable-diffusion-setup-d01be96aec56> [V, blog]; ComfyUI GTX 16-series note — <https://dev.to/jovan_chan_9500711396d4e6/comfyui-black-image-output-fix-nan-latents-vae-precision-and-the-gtx-16-series-trap-2026-lje> [V, blog]
+- SD1.5 speed on 4 GB GTX 1650 (user report) — <https://huggingface.co/runwayml/stable-diffusion-v1-5/discussions/73> [V]
+- Krita AI Diffusion custom/remote server connection — <https://learn.rundiffusion.com/krita-plugin/> [V]; RunPod ComfyUI pods — <https://docs.runpod.io/tutorials/pods/comfyui.md> [V]

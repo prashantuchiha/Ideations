@@ -18,7 +18,7 @@ T1 ML learning · T2 dataset engineering · T3 model experiments · T4 software 
 ## Month 1 — Foundations and set-up (weeks 1–4)
 | Week | Objectives | Deliverables | Acceptance |
 |---|---|---|---|
-| 1 | Send hardware specs. Install Krita + AI Diffusion (ComfyUI), Blender. Measure VRAM and latency for SDXL at 1024². Drawabox L1 starts. Write a 1-page story premise. | `doc 10 §5` filled, `experiments/E000-env-baseline.md` | SDXL image generated locally. Numbers recorded. |
+| 1 | Install Krita + AI Diffusion and Blender locally. Local check: SD1.5 fp32 at 512² (confirm no black images, record s/it and VRAM). Cloud check: RunPod 4090 pod with ComfyUI, Krita connected via Custom Server (SSH tunnel/HTTPS), SDXL at 1024², record ₹/session. Drawabox L1 starts. Write a 1-page story premise. | `experiments/E000-env-baseline.md` | Local SD1.5 and remote SDXL both work from Krita. Numbers and cost recorded. |
 | 2 | ML units 1–3 (skim). Lines and ellipses daily. World bible skeleton (`story/world/`). Draft the proof-of-concept scene script (10 panels). | `story/` skeleton, `poc/script.md` | Script has dialogue, an action beat, and a hands/object moment |
 | 3 | Character design for 2 proof-of-concept characters: your thumbnails + AI variations → choose. Palettes. Start the registry YAML. | 2 × `character.yaml`, turnaround v0 | You can describe each character's silhouette in one sentence |
 | 4 | Blender: mannequin, one location blockout, 3 camera presets, export pose/depth passes. Studio-core repo skeleton with tests (assembly script first). | `blender/locations/poc_set.blend`, `studio assemble` works on dummy panels | Pose and depth images render headless from a script |
@@ -67,7 +67,7 @@ Hardware specs → environment baseline → proof-of-concept script and characte
 ## Risks and fallbacks (top 5; full register in doc 15)
 | Risk | Fallback |
 |---|---|
-| GPU too small for Variants B/C | Use the cloud for B/C only. SDXL path locally. |
+| Local GPU (4 GB) too small for anything beyond SD1.5 (**confirmed**) | All production generation on a rented GPU (D-009). Local = drawing, staging, small models. Consider a 16 GB RAM upgrade. |
 | Weekly hours drop (work crunch) | Protect only the drawing dailies + 1 weekend block. Pause writing for that week. |
 | Identity consistency won't converge | More 3D (hair and costume proxies), stricter regional inpainting, more manual paint-over |
 | Over-engineering software | Rule: no new studio-core feature without a repeated manual pain in ≥2 sessions |

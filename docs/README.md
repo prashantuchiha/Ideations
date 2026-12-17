@@ -30,7 +30,7 @@ re-checked against the official model card before any commercial use. None of th
 | 10 | [Story and storyboard architecture](research/07-story-and-storyboard.md) | Draft v1 |
 | 11 | [AI-assisted drawing workflow and tutor](research/08-drawing-workflow-and-tutor.md) | Draft v1 |
 | 12 | [Software system design](research/09-system-design.md) | High-level v1. Low-level design is held back until the proof of concept is done. |
-| 13 | [Hardware and cost analysis](research/10-hardware-and-cost.md) | Draft v1. Needs the exact laptop specs. |
+| 13 | [Hardware and cost analysis](research/10-hardware-and-cost.md) | Draft v2. Laptop specs applied (GTX 1650 Ti 4 GB). |
 | 14 | [AI/ML learning curriculum](research/11-ml-curriculum.md) | Draft v1 |
 | 15 | [Drawing curriculum](research/12-drawing-curriculum.md) | Draft v1 |
 | 16 | [Six-month project plan](research/13-roadmap.md) | Draft v1 |

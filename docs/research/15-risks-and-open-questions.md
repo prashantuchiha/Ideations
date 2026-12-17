@@ -11,7 +11,8 @@ Likelihood (L) and Impact (I): 1–5.
 | R4 | Platform bans or penalises AI-assisted comics | 3 | 4 | Track policies. Human share of work rises over time. Disclosure. Pixiv-style labelling. | Re-check before launch |
 | R5 | Weak copyright protection of AI-heavy panels | 4 | 3 | Human-authored story, layout, roughs, and edits. Per-layer provenance. | Ongoing |
 | R6 | "Generic AI look" despite pipeline | 3 | 4 | Style guide, detail budget, flats/shading discipline, own line work, art-direction exploration | Month-4 review |
-| R7 | GPU insufficient; cloud costs creep | 3 | 3 | Tiered plan, cost log per experiment, justification rule for >₹3,000 | Monthly |
+| R7 | Local GPU insufficient (**confirmed: GTX 1650 Ti 4 GB, 7.8 GB RAM**), so dependence on cloud sessions; costs creep; friction of starting pods discourages experimentation | 5 | 3 | D-009 local studio + rented engine. Small pod volume. Stop pods. ₹ log per session. One-command pod start script. RAM upgrade. Desktop GPU only if the proof of concept shows cloud is the bottleneck. | Monthly cost review |
+| R14 | GTX 16-series fp16 NaN/black-image quirk wastes debugging time | 4 | 1 | Default to fp32 locally. Test the VAE separately. | Week 1 |
 | R8 | AI dependence slows drawing growth | 3 | 4 | No-AI pieces, tutor loop, tracing rules, human-share metric | Monthly |
 | R9 | Unconsented training data inherited from base models; memorisation | 3 | 3 | No scraped data in own fine-tunes, NN audit, negative prompt list | Each LoRA |
 | R10 | Tool churn (ComfyUI/Krita plugin/model APIs) breaks workflows | 4 | 2 | Pin versions per project. Workflow JSON in git. Smoke tests. | On upgrade |
@@ -22,7 +23,7 @@ Likelihood (L) and Impact (I): 1–5.
 ## Open questions
 
 ### Needs your input
-- **Q-H1:** Exact GPU, VRAM, TGP, CPU, RAM, free SSD.
+- **Q-H1:** ~~Exact GPU, VRAM, RAM~~ → GTX 1650 Ti 4 GB, 7.8 GB RAM (answered 2026-12-17). **Still open:** free SSD space on C:, CPU model, laptop model (is RAM upgradable?).
 - **Q-H2:** Do you own a drawing tablet? Which one?
 - **Q-S1:** Working title and the 1-page premise (for proof-of-concept character and scene choices).
 - **Q-S2:** Are you comfortable with the proof-of-concept scene being *non-canon* (a test scene), so as not to burn real story beats?
@@ -39,6 +40,6 @@ Likelihood (L) and Impact (I): 1–5.
 
 ### Assumptions currently made (to verify)
 - A1: 7 h/week average is sustainable.
-- A2: The laptop has an NVIDIA GPU with ≥6 GB (Krita AI Diffusion's recommendation).
+- ~~A2: The laptop has an NVIDIA GPU with ≥6 GB~~ Refuted: 4 GB. See D-009.
 - A3: Exchange rate ₹88/$ for cost estimates.
 - A4: The proof of concept will show identity as the biggest bottleneck (it may instead be hands, action or composition).

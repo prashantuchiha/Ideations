@@ -35,6 +35,12 @@ Your acceptance turns *Proposed* into *Accepted*. Revisit when new evidence arri
 **Decision:** No knowledge-graph database. Use `facts.yaml` event logs + a fold function + embedding retrieval.
 **Falsify:** continuity queries needed in practice that can't be answered in < 50 lines of code.
 
+### D-009 · 2026-12-17 · Proposed
+**Decision:** "Local studio, rented engine." The laptop (GTX 1650 Ti 4 GB, 7.8 GB RAM) runs Krita, Blender, studio-core, small models, SD1.5 roughs and the small training projects. Production-quality generation and all LoRA training run on an on-demand rented GPU (RTX 4090-class) via remote ComfyUI, which Krita AI Diffusion connects to as a Custom Server.
+**Alternatives:** (a) everything local on SD1.5: quality ceiling too low for the brief; (b) buy hardware now: premature before the proof of concept; (c) hosted image APIs: reproducibility, ToS and licence lanes are harder.
+**Evidence:** 4 GB VRAM + 8 GB RAM rules out SDXL-class offload [E]. SD1.5 fp32 ≈ 3.8 s/it on a 4 GB GTX 1650 [P, user report]. Krita custom-server connection [V].
+**Falsify / revisit:** if monthly cloud spend stays > ₹3,000 for 2 months, or session start-up friction makes you skip experiments, revisit the hardware upgrade.
+
 ### D-008 · 2026-12-17 · Proposed
 **Decision:** Do not use InsightFace-based identity tools (InstantID, IP-Adapter-FaceID, PuLID) in the production lane.
 **Evidence:** non-commercial face-model weights [V/U]. Photo-face domain mismatch with stylised faces [E].

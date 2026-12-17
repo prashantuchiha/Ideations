@@ -1,7 +1,7 @@
 # 10 — Hardware and Cost Analysis
 
-> **Pending input:** exact GPU model and VRAM, CPU, system RAM, free SSD space.
-> Fill in [§5](#5-your-machine-to-be-completed). Everything below is a tiered plan with [E] estimates to be replaced by measurements in proof-of-concept week 1.
+> **Your machine (Dec 2026): GTX 1650 Ti 4 GB + 7.8 GB RAM.** See [§5](#5-your-machine) and [§7](#7-what-this-machine-means-for-the-plan).
+> The result is **local studio + rented GPU engine** (D-009). §2–4 remain as the general tier reference.
 
 ## 1. Reality checks
 - **Laptop GPUs are slower than their desktop namesakes**, because of power limits and thermals [K]. An "RTX 4070 Laptop" has 8 GB, and its sustained throughput depends heavily on the laptop's power limit (TGP) [K]. Long generation and training runs need good cooling. Monitor clocks.
@@ -57,17 +57,60 @@ Assumption: **₹88 per USD** (check current rate). Prices are third-party snaps
 
 **Watch-outs:** interruptible or unverified hosts can effectively cost 20–40% more due to restarts [V/U]. Always checkpoint, and keep data on a network volume or pull from your blob store at start.
 
-## 5. Your machine (to be completed)
+## 5. Your machine
+
+*Provided 2026-12-17 (Task Manager screenshot).*
 
 | Item | Value | Implication |
 |---|---|---|
-| GPU / VRAM / TGP | _pending_ | selects tier in §2 |
-| CPU | _pending_ | preprocessing speed, llama.cpp CPU fallback |
-| RAM | _pending_ | offloading viability |
-| Free SSD | _pending_ | model library size |
-| OS | Windows (stated) | native ComfyUI/Krita. WSL2 for training scripts |
+| dGPU | **NVIDIA GeForce GTX 1650 Ti, 4 GB GDDR6** (Turing TU117) + Intel UHD iGPU | **4 GB tier** in §2. No tensor cores on GTX 16-series [K], so fp16 gives memory savings but little speed-up. No native bf16 or fp8 [K]. |
+| Known quirk | GTX 16-series cards often produce **NaN / black images in fp16** with Stable Diffusion. A Windows case study on this exact GPU reproduced it [V, blog]. The usual fix is fp32 for the U-Net and/or VAE (slower, more memory). | Run SD1.5 in fp32 (or fp32 VAE + upcast attention). Plan for that speed. |
+| Measured by others | SD1.5 512² on a 4 GB GTX 1650, full precision: **~3.8 s/it** → ~25 steps ≈ 95 s per image [P, single user report] | Local rough thumbnails: OK. Production panels: no. |
+| System RAM | **7.8 GB, 86% used at idle** | **The bigger bottleneck.** CPU offloading (needed for anything above SD1.5) needs free RAM you don't have. Krita + ComfyUI + browser will page to disk. |
+| Storage | C: SSD (RAID), D: HDD (RAID). Free space _pending_ | Keep models and ComfyUI on the SSD. HDD for archives only. |
+| CPU | 2.5 GHz Intel (model _pending_) | Fine for preprocessing scripts and small CPU models |
+| OS | Windows 11 | Native ComfyUI and Krita. WSL2 only if training scripts need it. |
 
-## 6. Upgrade guidance (if/when)
-The architecture is GPU-agnostic (ComfyUI handles devices). The upgrade that changes the plan the most is
-**a desktop or eGPU with 16–24 GB VRAM**, which moves klein 4B and Qwen-Image-Edit and most LoRA training local. Don't upgrade
-before the proof of concept shows the GPU is the bottleneck and not human correction time.
+## 7. What this machine means for the plan
+
+**Honest verdict:** this laptop can be your **drawing, writing, orchestration and learning machine**,
+and it can run **small models**. It cannot be the everyday inference machine for production-quality panels.
+SDXL-class models are impractical (4 GB VRAM *plus* 8 GB RAM leaves nothing for offloading) [E]. FLUX.2 klein 4B,
+Z-Image and Qwen-Image are out of reach locally.
+
+### Revised deployment: "local studio, rented engine" (decision D-009)
+```
+Laptop (always)                                   Rented GPU pod (on demand, weekend sessions)
+──────────────                                    ─────────────────────────────────────────────
+Krita + AI Diffusion plugin ── HTTPS / SSH tunnel ──► ComfyUI (SDXL / klein 4B / Qwen-Image-Edit)
+studio-core CLI, SQLite, git                        same versioned workflow JSON
+Blender staging (Eevee/Workbench passes)            LoRA training scripts
+small models: SD1.5 roughs, depth-S, pose, line
+extraction, identity verifier, local 4B LLM
+```
+The Krita plugin can connect to a **custom remote ComfyUI server** (Connection → Custom Server) [V, via
+RunDiffusion's guide]. On RunPod, expose port 8188 or use an SSH tunnel. Don't send plain HTTP over the internet [V/U].
+
+### What runs locally on the GTX 1650 Ti 4 GB [E unless marked]
+| Works | Notes |
+|---|---|
+| Krita, Blender staging (Workbench/Eevee passes for pose, depth, masks) | Blender Cycles renders will be slow. Workbench/Eevee are enough for guide passes. |
+| SD1.5 (fp32) + 1 ControlNet at 512–768 px | ~1.5–3 min per image. Fine for **Mode A rough thumbnails** and learning. |
+| Depth Anything V2 Small, RTMPose, line extraction, SAM 2 small | seconds each |
+| Local LLM Qwen3 4B Q4 (~2.5–3 GB) | on GPU. Close Krita/ComfyUI while it runs. |
+| **Training:** J3 line-cleanup U-Net (8–30M), J2 identity-verifier head, S5 tiny DDPM at 64², small detectors | fp32 or careful AMP (watch for NaNs). Overnight runs OK. |
+
+### Cloud budget check for the proof of concept
+- Proof-of-concept image generation: about 4 weekend sessions × 3 GPU-hours on an RTX 4090 ≈ **12 h ≈ ₹310–730**.
+- Character LoRAs in month 3: ≈ ₹300–1,200.
+- Fits the ₹1,000–3,000/month budget.
+- **Hidden cost:** persistent storage for models between sessions (network volumes are billed monthly per GB [U]). Keep the volume small (≈50–80 GB), or re-download models each session.
+- **Rule:** always stop the pod when you finish. Log ₹ per session.
+
+### Upgrade priorities (when you choose to)
+1. **RAM to 16 GB** (if the laptop has a free or replaceable SO-DIMM slot; check the model's spec sheet). Cheapest, highest-impact change. It makes Krita + Blender + ComfyUI co-exist and enables CPU offload. Roughly ₹3–5k [E, verify prices].
+2. **A desktop GPU box later** (laptop GPUs can't be upgraded, and eGPU needs Thunderbolt support you likely don't have [U]). A used or new **12–16 GB NVIDIA card** (e.g. RTX 3060 12 GB, RTX 4060 Ti 16 GB) moves SDXL, klein 4B and most LoRA training local [E]. Do this only after the proof of concept shows cloud cost or latency is the real bottleneck.
+3. Until then, the cloud is cheaper than new hardware. ₹3,000/month for a year ≈ ₹36k, less than a 16 GB GPU box.
+
+## 6. Upgrade guidance (general)
+The architecture is GPU-agnostic (ComfyUI handles devices, local or remote). See §7 for your specific priorities.

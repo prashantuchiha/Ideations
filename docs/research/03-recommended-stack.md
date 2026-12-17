@@ -27,6 +27,10 @@
 | Analysis tools | Depth Anything V2 **Small**, SAM 2 (licence to confirm), RTMPose | production | – |
 | Writing | Hosted Claude/GPT + Markdown/YAML story bible in git | – | – |
 
+**Where each piece runs (your GTX 1650 Ti 4 GB / 8 GB RAM, see [10 §7](10-hardware-and-cost.md)):**
+- **Laptop:** Krita, Blender, studio-core, deterministic steps, the small CV models, SD1.5 rough thumbnails (fp32), local 4B LLM.
+- **Rented GPU** (Krita plugin → remote ComfyUI): Variants A, B and C generation, line and shading passes on SDXL/klein, all LoRA training.
+
 **Deliberately excluded from the MVP:** custom training, DiffSensei, StoryDiffusion, knowledge graphs, a web UI.
 
 ## 3. Advanced stack (months 3–9, only where evidence demands)

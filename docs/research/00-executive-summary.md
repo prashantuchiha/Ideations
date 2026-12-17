@@ -108,14 +108,29 @@ plain structures fail.
 
 No foundation-model training.
 
-## 5. What happens next
+## 5. Hardware verdict (added after specs arrived)
 
-1. **You:** send the exact GPU model and VRAM, CPU, RAM and free SSD space. Doc [10](10-hardware-and-cost.md) has placeholders for them.
+Your laptop has a **GTX 1650 Ti (4 GB)** and **7.8 GB RAM, 86% used at idle**. It is a good *studio* machine for:
+- Krita, Blender staging, writing and orchestration
+- small models: SD1.5 roughs, depth, pose, line extraction, a 4B local LLM
+- training the small learning models (line cleanup, identity verifier, tiny DDPM)
+
+It is **not** a production inference machine. SDXL is impractical and the 4B+ models are out of reach. GTX 16-series cards also need fp32 to avoid black/NaN images in Stable Diffusion [V, blog reports].
+
+**Plan change (D-009): "local studio, rented engine".** Krita on the laptop connects to ComfyUI running on a
+rented RTX 4090 during weekend sessions. The proof of concept costs about ₹310–730 in GPU time [E]. The cheapest high-impact upgrade is
+**16 GB RAM** (if upgradable). A desktop GPU comes only if the proof of concept shows cloud cost or latency is the real bottleneck.
+The 4 GB constraint also makes the **small-model track more valuable**: anything that wins there runs on your own machine.
+Details: [10 §5–7](10-hardware-and-cost.md).
+
+## 6. What happens next
+
+1. **You:** confirm free SSD space, the CPU model, and whether the RAM is upgradable (laptop model name). Tell me whether you have a drawing tablet.
 2. **Weeks 1–4:** set up the environment, learn Krita basics, write the proof-of-concept scene, and design two characters (with AI help, and your own sketches in parallel).
 3. **Weeks 5–9:** run the [proof of concept](14-poc-plan.md) with 2–3 workflow variants and record time, VRAM and the corrections each needed.
 4. **Week 10:** decision review. Pick the base model, and fine-tune only the stage that cost the most correction time.
 
-## 6. The decisions that matter most (see [decision log](../decision-log.md))
+## 7. The decisions that matter most (see [decision log](../decision-log.md))
 
 | ID | Decision | Status |
 |---|---|---|
@@ -125,3 +140,4 @@ No foundation-model training.
 | D-004 | Hybrid LLM setup: hosted for creative work, local for narrow tasks | Proposed |
 | D-005 | Treat the sub-600M generator as a research track. Production uses whatever passes the benchmark. | Proposed |
 | D-006 | Deterministic-first for flats, lettering, layout and assembly | Proposed |
+| D-009 | Local studio (laptop) + rented GPU engine (remote ComfyUI) until a hardware upgrade | Proposed |
