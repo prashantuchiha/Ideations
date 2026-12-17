@@ -23,8 +23,8 @@ Likelihood (L) and Impact (I): 1–5.
 ## Open questions
 
 ### Needs your input
-- **Q-H1:** ~~Exact GPU, VRAM, RAM~~ → GTX 1650 Ti 4 GB, 7.8 GB RAM (answered 2026-12-17). Laptop: Acer Nitro 5 (2020, likely AN515-55: 2 SO-DIMM slots, max 32 GB). C: has >100 GB free. **Still open:** confirm the exact model from the sticker, and RAM slots used (1 or 2 of 2).
-- **Q-H2:** Do you own a drawing tablet? Which one?
+- **Q-H1:** ~~Exact GPU, VRAM, RAM~~ → GTX 1650 Ti 4 GB, 7.8 GB RAM (answered 2026-12-17). Laptop: Acer Nitro 5 (2020, likely AN515-55: 2 SO-DIMM slots, max 32 GB). C: has >100 GB free. RAM confirmed: 8 GB, **1 of 2 slots used**, 2933 MT/s. **Still open:** confirm the exact model from the sticker before buying RAM.
+- **Q-H2:** ~~Drawing tablet?~~ None yet. Will buy later. Plan: paper + phone scan for months 1–2, entry-level pen tablet around week 6–8 (doc 12).
 - **Q-S1:** Working title and the 1-page premise (for proof-of-concept character and scene choices).
 - **Q-S2:** Are you comfortable with the proof-of-concept scene being *non-canon* (a test scene), so as not to burn real story beats?
 

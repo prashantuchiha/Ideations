@@ -9,7 +9,9 @@ manhwa (storyboarding, staging, gesture, faces) over finish skills that the AI c
 
 ## Tools
 - **Krita** (free). Learn layers, transform, assistants (perspective rulers), brush stabiliser.
-- A pen tablet (any entry-level Wacom, XP-Pen or Huion) if you don't have one [K].
+- **No tablet yet (your situation): start on paper. That is not a handicap.** Drawabox is designed for fineliner pen and paper, and gesture and construction drills are traditionally done on paper [K]. Kit: printer paper, a 0.5 mm fineliner, a pencil and a sketchbook, about ₹500 [E].
+- **Getting paper into the studio:** photograph with your phone → the studio's `scan` step deskews, flattens lighting, thresholds and imports it as a Krita layer (a deterministic OpenCV pipeline, a nice weekend coding task). The tutor (Mode F) and Mode B work on scanned sketches too.
+- **Buy a tablet around weeks 6–8,** before month 3 (faces, then digital inking and cel shading in Krita). Recommendation: an **entry-level screenless pen tablet** (e.g. Wacom One/Intuos S, XP-Pen Deco, Huion Inspiroy), typically a few thousand rupees [E, check current prices]. A pen display (screen tablet) is more intuitive but costs several times more. Not needed to start.
 - **Blender** mannequin and a free pose-reference site (e.g. Line of Action for timed gesture practice) [K].
 
 ## Core references [K]
@@ -27,7 +29,7 @@ manhwa (storyboarding, staging, gesture, faces) over finish skills that the AI c
 
 | Month | Focus | Weekly drills (examples) | Studio integration (Mode F) | Milestone piece |
 |---|---|---|---|---|
-| 1 | **Line control, basic forms, Krita** | Ghosted lines and ellipses (Drawabox L1–2), 50 boxes, 10 min gesture daily (30–60 s poses) | Line-confidence check (stroke wobble), box perspective check | A page of 3D primitives combined into simple props |
+| 1 | **Line control, basic forms (on paper); Krita basics with mouse** | Ghosted lines and ellipses (Drawabox L1–2), 50 boxes, 10 min gesture daily (30–60 s poses) | Line-confidence check (stroke wobble), box perspective check | A page of 3D primitives combined into simple props |
 | 2 | **Gesture + figure construction** | Gesture (Line of Action), mannequinisation (bean/robo), proportion at 3 ages (8/15/adult) | Pose-estimator proportion overlay vs your character's proxy | Your two proof-of-concept characters as construction mannequins, 6 poses each |
 | 3 | **Heads, faces, expressions** | Loomis head at 8 angles, 12-expression sheet, eyes and mouths | Face-angle and landmark consistency; expression-intent critique | Expression sheets for both characters |
 | 4 | **Perspective + backgrounds + camera** | 1/2/3-point boxes in rooms, the proof-of-concept location from 4 camera angles (use Blender as an answer key) | Vanishing-point checker, Blender overlay comparison | Location establishing shot + 3 reverse angles |

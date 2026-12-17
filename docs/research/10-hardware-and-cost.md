@@ -66,7 +66,7 @@ Assumption: **₹88 per USD** (check current rate). Prices are third-party snaps
 | dGPU | **NVIDIA GeForce GTX 1650 Ti, 4 GB GDDR6** (Turing TU117) + Intel UHD iGPU | **4 GB tier** in §2. No tensor cores on GTX 16-series [K], so fp16 gives memory savings but little speed-up. No native bf16 or fp8 [K]. |
 | Known quirk | GTX 16-series cards often produce **NaN / black images in fp16** with Stable Diffusion. A Windows case study on this exact GPU reproduced it [V, blog]. The usual fix is fp32 for the U-Net and/or VAE (slower, more memory). | Run SD1.5 in fp32 (or fp32 VAE + upcast attention). Plan for that speed. |
 | Measured by others | SD1.5 512² on a 4 GB GTX 1650, full precision: **~3.8 s/it** → ~25 steps ≈ 95 s per image [P, single user report] | Local rough thumbnails: OK. Production panels: no. |
-| System RAM | **7.8 GB, 86% used at idle** | **The bigger bottleneck.** CPU offloading (needed for anything above SD1.5) needs free RAM you don't have. Krita + ComfyUI + browser will page to disk. |
+| System RAM | **8 GB DDR4-2933 SO-DIMM, 1 of 2 slots used (single-channel)**. 86% used at idle, committed 12.0/15.1 GB, so Windows is already paging to disk | **The bigger bottleneck.** CPU offloading (needed for anything above SD1.5) needs free RAM you don't have. Krita + ComfyUI + browser will page to disk. |
 | Laptop | **Acer Nitro 5 (bought 2020).** With GTX 1650 Ti + Intel UHD this is most likely the **AN515-55** (10th-gen Intel H-series). Exact model to be confirmed from the sticker underneath. | Upgrade options below assume AN515-55. |
 | Storage | C: SSD (RAID) with **>100 GB free**; D: HDD (RAID) | Enough. Local models need only ~20–30 GB [E] (SD1.5, 2–3 ControlNets, small CV models, a 4B LLM, Krita, Blender), because the big models live on the rented pod. HDD for archives and exported chapters. |
 | CPU | 2.5 GHz Intel (likely 10th-gen Core i5-10300H [U]) | Fine for preprocessing scripts and small CPU models |
@@ -109,8 +109,8 @@ RunDiffusion's guide]. On RunPod, expose port 8188 or use an SSH tunnel. Don't s
 - **Rule:** always stop the pod when you finish. Log ₹ per session.
 
 ### Upgrade priorities (when you choose to)
-1. **RAM: 8 GB → 16 GB (or 32 GB).** For the AN515-55: **2 × DDR4 SO-DIMM slots, user-replaceable, max 32 GB, runs at up to 2933 MHz** [V: Kingston, Laptopmedia teardown, iFixit guide. Crucial lists 64 GB, an outlier]. Check *Task Manager → Performance → Memory → "Slots used"*.
-   - If it says **1 of 2**: add one 8 GB DDR4-3200 stick (it runs at 2933) → **16 GB dual-channel**. This is the minimum worthwhile upgrade.
+1. **RAM: 8 GB → 16 GB (or 32 GB).** For the AN515-55: **2 × DDR4 SO-DIMM slots, user-replaceable, max 32 GB, runs at up to 2933 MHz** [V: Kingston, Laptopmedia teardown, iFixit guide. Crucial lists 64 GB, an outlier]. **Confirmed 2026-12-17: 1 of 2 slots used, 8 GB at 2933 MT/s.**
+   - **Minimum:** add one 8 GB DDR4 SO-DIMM (2933 or 3200; it runs at 2933) in the free slot → **16 GB dual-channel**. Dual-channel also roughly doubles memory bandwidth, which helps CPU-side work and the Intel iGPU [K].
    - **Better for this project:** 2 × 16 GB → **32 GB**. Krita, Blender and ComfyUI fit together, and SDXL becomes *possible* locally via CPU offload (slowly, minutes per image [E]) for occasional offline use.
    - Prices change (DRAM prices rose sharply in 2025–26 [U]). Check current local prices before buying. Buy modules listed as compatible for AN515-55 on Crucial or Kingston.
    - It's a 6-year-old machine. While the case is open, **clean the fans and consider re-applying thermal paste**. Long generation and training runs are sustained loads, and the GPU sits at 54 °C at idle.
