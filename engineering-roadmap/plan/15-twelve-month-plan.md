@@ -86,7 +86,11 @@ Calendar: Month 1 = January 2027.
 
 ---
 
-## Decision needed now: master's timing
+## Master's timing
+
+> **Update, 17 December 2026:** you chose to pursue both tracks. The calendars, programme shortlist and **revised January–May hour allocation** are in [doc 16a](16a-masters-application-plans.md). Doc 16a overrides Phase 0–1 of this plan wherever they conflict.
+
+The original analysis is kept below for reference.
 
 The facts [E]: the MEXT research-student round **for 2027 entry closed on 15 May 2026**. The 2028 round in India will probably open around April–May 2027 (inferred from the 2026 window; not yet announced). It needs a research plan and works best with a professor already in contact. The age limit is under 35, so you have many rounds left.
 

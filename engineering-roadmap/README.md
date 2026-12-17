@@ -13,7 +13,7 @@ Started 17 December 2026. This is a living set of documents, not a finished curr
 | Japanese / Mandarin | Both at zero | Start one language only. See [language strategy](plan/14-language-strategy.md). |
 | Career priority | **Backend / Systems SDE II** | The main track is SDE II readiness. AI and robotics are a deliberate side track that builds up over time. |
 | Switch timeline | 12–24 months | Enough time to build two substantial projects before interviewing. |
-| Higher education | Yes, abroad | Japan (MEXT) and Germany are the main candidates. One deadline is close: see [the 12-month plan](plan/15-twelve-month-plan.md#decision-needed-now-master-s-timing). |
+| Higher education | Yes, abroad | Japan (MEXT) and Germany are the main candidates. Both tracks are being pursued: October 2027 (Germany, self-funded) and 2028 (MEXT, funded). See [doc 16a](plan/16a-masters-application-plans.md). |
 
 ## The 20 deliverables
 
@@ -35,6 +35,7 @@ Started 17 December 2026. This is a living set of documents, not a finished curr
 | 14 | [Language strategy comparison](plan/14-language-strategy.md) | Draft with a recommendation |
 | 15 | [Twelve-month integrated plan](plan/15-twelve-month-plan.md) | Draft |
 | 16 | Long-term specialisation options | Partly covered in doc 3 |
+| 16a | [Master's abroad: two application tracks](plan/16a-masters-application-plans.md) | Draft: October 2027 (Germany) + 2028 (MEXT) |
 | 17 | Competency assessment framework | Levels and SDE II checklist in doc 3; the full framework comes later |
 | 18 | Portfolio and job-readiness strategy | Later |
 | 19 | [Weekly learning tracker](tracking/19-weekly-tracker.md) | Ready to use |
