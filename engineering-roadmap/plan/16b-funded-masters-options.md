@@ -49,6 +49,42 @@ Researched 17 December 2026. Your profile: CGPA **8.03/10**, B.Tech CSE (Data Sc
 
 **Language plan impact:** keep Japanese as the language in progress. Change it only once you have accepted an offer. If you accept Taiwan, switch to Mandarin. If you accept Hungary or an Erasmus Mundus programme, the programme is in English and Japanese continues at maintenance level.
 
+## Taiwan route (confirmed 17 December 2026: you would live in Taiwan)
+
+### How it works
+You apply **separately** to (a) the **MOE Taiwan Scholarship** through TECC India and (b) **the universities themselves** [E]. Admission to a university does not give you the scholarship. Also, the 2026 India guide excludes some people who are already studying at, or admitted to, a Taiwanese university [E]. **Read that clause carefully in the 2027 guide before you submit university applications**, so the order of your applications does not disqualify you.
+
+### What we know [E]
+- **English requirement:** IELTS **6.0** or higher, or TOEFL iBT 60 or higher, for programmes taught entirely in English (2026 India guide). **IELTS is therefore mandatory for Taiwan.** An MOI letter will not do.
+- **Benefits (2026 terms):** tuition support of up to NT$40,000 per semester, plus a monthly stipend. Check the master's stipend amount in the 2027 guide; it was NTD 20,000 in the 2026 guide.
+- **2026 window:** 1 February – 31 March 2026. As of mid-November 2026 the 2027 guide had **not been published**. Watch the TECC India website from January.
+- **No GPA threshold** was found in the 2026 guide. CGPA 8.03 is a solid profile [Est].
+
+### University application windows for Fall 2027 (September 2027 start)
+
+| University | Window | Source quality | Why it fits |
+|---|---|---|---|
+| **NTHU** (National Tsing Hua University, Hsinchu) | **15 December 2026 – 25 February 2027** [E, official] | Official | EECS and the Hsinchu semiconductor and hardware cluster |
+| **NYCU** (National Yang Ming Chiao Tung University, Hsinchu) | About 20 December 2026 – 15 March 2027 [secondary, verify] | Secondary | EE, CS, robotics and embedded programmes |
+| **NTU** (National Taiwan University, Taipei) | First and second rounds for September 2027 entry; dates "subject to OIA schedule" [E] | Official but not dated | Taiwan's top university for CS, ME and EE |
+| NTUST (Taiwan Tech, Taipei) | Check the official site | — | Strong in mechanical engineering, automation and robotics; often generous with international scholarships |
+
+**Back-up if you do not get the MOE scholarship:** most Taiwanese universities run their **own scholarships for international degree students**, typically tuition waivers and sometimes a stipend, decided with admission. When you apply, tick every scholarship box on the university form. *I have not verified the amounts; check each university's international office.*
+
+### Combined calendar (all funded tracks)
+
+| When | Hungary (SH) | Taiwan | Japan (MEXT 2028) | Shared |
+|---|---|---|---|---|
+| **Dec 2026 (now)** | Read the call. Choose 2 programmes (ELTE or BME). | Shortlist 3 programmes (NTHU, NYCU, NTU or NTUST). | — | **Book IELTS (by early February).** Order transcripts. Ask for recommendation letters. Request an MOI certificate. |
+| **By 15 Jan 2027** | **Submit on the Tempus portal.** Then the UGC nomination step. | — | — | Core motivation letter done |
+| Jan–Feb 2027 | — | **NTHU by 25 February.** Draft the MOE application once the guide is out. | Shortlist labs | IELTS taken |
+| Mar 2027 | University entrance interviews (SH) | **NYCU by about 15 March. MOE scholarship by about 31 March.** | Email professors and draft the research plan | — |
+| Apr–May 2027 | Results around June [Est] | University results around April–May [Est] | **Submit the MEXT application** | — |
+| Jun–Jul 2027 | **Decision point:** accept the best funded offer | MOE results around June [Est] | Exams and interview if shortlisted | — |
+| Aug–Sep 2027 | Leave if you accept Hungary | **Leave if you accept Taiwan** (Mandarin crash course in June–August: pinyin, tones and survival phrases, about 60 h) | If you have already accepted an offer for 2027, **withdraw from MEXT**, or keep it in reserve for a PhD later | Resign only after your visa is in hand |
+
+**Decision rule [R]:** if you get several offers, prefer the one with **(1) full funding**, then **(2) a lab that does robotics or ML systems work you want**, then **(3) the job market after graduation** (Taiwan has hardware and semiconductors; the EU has a broad job market; Japan, through MEXT, has robotics). A funded 2027 offer usually beats waiting for an uncertain MEXT 2028 result.
+
 ## Documents to start this week (used by all applications)
 
 | Document | Action | Notes |
@@ -71,6 +107,11 @@ Researched 17 December 2026. Your profile: CGPA **8.03/10**, B.Tech CSE (Data Sc
 - JEMARO funding status (Centrale Nantes): https://www.ec-nantes.fr/study/erasmus-mundus-joint-master-degrees/japan-europe-master-on-advanced-robotics-jemaro
 - IFRoS 2026 form (no full scholarships): https://form.jotform.com/253442013661347
 - MOE Taiwan Scholarship 2026 guide, India: https://www.roc-taiwan.org/uploads/sites/16/2026/02/2026_India_Taiwan_Scholarship_Guide_24_Feb_2026.pdf
+- MOE Taiwan Scholarship 2026 selection guide, India: https://roc-taiwan.org/uploads/sites/16/2026/01/2026_Ministry_of_Education_Taiwan_Scholarship_Selection_Guide_India.pdf
+- Taiwan Scholarship Q&A (TECC India): https://roc-taiwan.org/uploads/sites/16/2026/01/4._Taiwan_Scholarship__QA.pdf
+- NTHU Fall 2027 graduate admission (official): https://apply.nthu.edu.tw/en/article/209-admission
+- NTU Global ATGS dates: https://atgs.ntu.edu.tw/prospective/admission/dates
+- NYCU Fall 2027 window (secondary): https://galvanizetestprep.com/blogs/semiconductor-masters-in-taiwan/
 - TaiwanICDF for Indian students (secondary): https://galvanizetestprep.com/blogs/taiwan-icdf-scholarship/
 - GKS graduate, India (secondary): https://galvanizetestprep.com/blogs/gks-scholarship-guide/
 - Heinrich Böll scholarships (official): https://www.boell.de/en/scholarships

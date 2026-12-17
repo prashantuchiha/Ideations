@@ -43,3 +43,14 @@ The HSK is moving to the nine-level "HSK 3.0" system (levels 1–3 elementary, 4
 ## On the ₹5,000-per-level budget idea
 
 This is useful for Japanese at N5–N4. Genki I or *Minna no Nihongo* plus free resources and Anki cost well under ₹5,000, which leaves money for about 5–10 hours of tutoring (italki or Preply community tutors; prices to verify in doc 13). Above N4 that budget gets thin for live classes. Doc 13 will compare live courses at Japan Foundation-affiliated institutes in India with self-study.
+
+## Update, 17 December 2026: the language follows the offer you accept
+
+You are applying for funded master's places in Hungary, Taiwan and Japan (doc 16b). Rule [R]:
+
+- **Until an offer is accepted (about June 2027):** Japanese continues at the planned level. It is useful for MEXT and costs nothing to keep up.
+- **If you accept Taiwan:** switch to **Mandarin** at once. Spend June–August 2027 on a survival course of about 60 h: pinyin, the four tones and tone sandhi, and basic phrases. Learn to *read* traditional characters (Taiwan uses traditional characters, not simplified), and learn simplified characters later if mainland China becomes relevant. Keep Japanese only as a light Anki review. In Taiwan, use the university's Mandarin classes (often free or subsidised for degree students; verify) and TOCFL as your benchmark, not HSK. Kanji already learned will carry over to reading traditional characters.
+- **If you accept Hungary or an Erasmus Mundus programme:** the programme is taught in English. Japanese continues at the same pace.
+- **If MEXT 2028 succeeds:** Japanese becomes the priority.
+
+So approach 3 (Japanese first) still holds unless you accept Taiwan. In that case you are on approach 2 (Mandarin first), for the right reason: you would be living in the country.
