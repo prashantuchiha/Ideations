@@ -2,6 +2,8 @@
 
 Researched 17 December 2026. **[E]** = cited fact (sources at the bottom). **[Est]** = my estimate. **[R]** = my recommendation. Every deadline must be re-checked on the official programme page before you act: several facts below come from third-party aggregators, and that is marked where it applies.
 
+> **Update, 17 December 2026:** you cannot self-fund. **The self-funded Germany and Japan options for an October 2027 start in Track 1 are dropped.** Track 1 is now the funded options in **[doc 16b](16b-funded-masters-options.md)**: Stipendium Hungaricum (deadline 15 January 2027), EU4M if a CSE degree is eligible, and the Taiwan MOE scholarship. Track 2 (MEXT, 2028) is unchanged. The document calendar and the revised weekly hours below still apply.
+
 ## Summary [R]
 
 **Run both tracks as one campaign, not two separate projects.** They need the same documents: IELTS, transcripts, CV, a statement of purpose that can be adapted into a research plan, and 2–3 recommendation letters. Prepare them once, in January–March 2027, and submit to both.
