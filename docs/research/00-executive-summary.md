@@ -1,0 +1,127 @@
+# 00 — Executive Summary and Feasibility Assessment
+
+*Research pass 1, December 2026. Evidence labels are explained in [docs/README.md](../README.md).*
+
+## 1. The one-paragraph answer
+
+The project is feasible, provided it is treated as **a human-directed pipeline of mostly existing
+models, deterministic tools and 3D staging**, with custom training reserved for the few places where
+the proof of concept shows it is needed. It is not feasible as a single AI that turns script into
+chapter. Professional-looking, *consistent* manhwa from a beginner artist on a laptop GPU is
+achievable. The quality, though, will come from **constraints you supply**: character sheets, 3D
+staging, pose and depth control, fixed palettes, per-region generation and human review. Raw model
+size will not deliver it. That same fact makes your smaller-model question worth investigating
+seriously: the more the problem is constrained, the less model capacity each step needs.
+
+## 2. Feasibility by goal
+
+| Your outcome | Feasibility in 6 months at 6–8 h/week | Comment |
+|---|---|---|
+| 1. Real AI/ML and artistic knowledge | **High** | The project gives you a natural curriculum. Most risk lies in spreading effort too thin. |
+| 2. Reliable end-to-end workflow | **High** for a 10–30 panel workflow. **Medium** for a full chapter. | Existing tools (Krita + ComfyUI + Blender) cover about 80% of it on day one [E]. |
+| 3. One high-quality pilot chapter (about 50–70 panels) | **Medium-low within 6 months. Medium-high by month 8–10.** | Total budget is about 180 hours [E]. A polished 60-panel chapter at, say, 1.5–3 accepted-panel-hours each is 90–180 hours of production alone [E]. We will measure the real number in the proof of concept. |
+| 4. Reusable software and custom models | **Medium** | Reusable orchestration and a character registry are realistic. 1–3 small custom models are realistic. A custom foundation drawing model is not. |
+| 5. Publishing | **Later. Depends on licences.** | See §4. Choose permissively licensed models *from day one* so finished art never needs redoing. |
+
+## 3. Challenges to the brief
+
+1. **The scope is about 5× the time budget.** At about 7 h/week you have roughly 180 h over six
+   months [E]. The brief lists 18 production stages, 7 tracks, a 19-document research programme,
+   two curricula and custom training. The roadmap ([13](13-roadmap.md)) therefore protects a narrow
+   critical path: proof of concept → measure → fix the biggest bottleneck → repeat. Everything else is
+   explicitly deferred.
+2. **Your three reference series are each made by a studio team, not a solo artist.** Korean
+   webtoon studios typically split work between a storyboard artist, line artists, colourists and
+   background artists, and use 3D background assets heavily [K]. The AI/3D pipeline is effectively
+   your substitute studio team. Set expectations accordingly: aim for their *storytelling clarity*
+   first and their *rendering density* last.
+3. **Training on professional manhwa is effectively closed to you, legally.** No dataset found
+   licenses professionally published *full-colour Korean webtoons* for training with commercial use
+   of derived weights. The best permissive academic option, **Manga109-s** (87 volumes), does allow
+   commercial ML use with attribution and no redistribution [V]. It is black-and-white Japanese manga,
+   though, useful for layout, panel and bubble models and not for your colour style. Your most valuable
+   training data will be **your own approved outputs, your own drawings and a small set of
+   commissioned layered files**. See [04](04-data-strategy.md).
+4. **Many popular anime models carry licences that conflict with future monetisation.** This finding
+   changes the plan the most:
+   - NoobAI-XL prohibits commercialising model-generated products [V].
+   - Illustrious-XL is share-alike and "discourages" monetisation [V/U].
+   - SANA's weights are under the NVIDIA Open Model License with a *research-use* intent on the card [V/U].
+   - FLUX.1 Kontext [dev] and FLUX.2 klein 9B weights are non-commercial [V].
+   - InsightFace-based identity tools (InstantID, IP-Adapter-FaceID, PuLID) inherit non-commercial face-model weights [U, strongly indicated].
+
+   **Permissive candidates do exist.** FLUX.2 klein 4B (Apache-2.0) [V], Z-Image (Apache-2.0, 6B) [V],
+   the Qwen-Image family including Edit-2511 and Layered (Apache-2.0, ~20B) [V], SDXL base and
+   derivatives under CreativeML OpenRAIL++-M such as Animagine XL 4.0 [V/U]. Neta Lumina (official card
+   says Apache-2.0, mirrors disagree) [U].
+5. **"AI-generated art" has weaker copyright protection than human-made art.** The US Copyright Office
+   (Part 2 report, 29 Jan 2025) requires human authorship. Prompts alone are generally insufficient.
+   Human selection, arrangement and modification *can* be protected [V]. Your plan to take over
+   sketching is therefore an artistic goal **and** a protection strategy. Indian law on this is
+   unresolved in our research (open question Q-L3).
+6. **Platform rules vary sharply.** Tapas' help centre states AI-generated content is not allowed [V,
+   page undated]. Pixiv uses mandatory self-labelling [V]. No AI-specific rule was found in WEBTOON
+   CANVAS' Community Policy as cached (updated 25 Nov 2025) [U]. Re-check before publishing.
+7. **The 400–600M target.** This is a reasonable size for *transformation* steps, and probably too
+   small for *open-ended composition* at your quality bar. Transformation steps include sketch → clean
+   line, line → flats, flats → shading, reference-guided recolouring and identity checking. Open-ended
+   composition means producing a new panel from text alone. Evidence for the transformation case:
+   PixArt-Σ reports SDXL-competitive text-to-image quality at 0.6B [P]. SANA ships 0.6B and 1.6B
+   models [V]. Line-extraction networks run at tens of millions of parameters [K]. Your conditioning
+   hypothesis is testable, and the plan tests it directly (experiments S1–S4 in [03](03-recommended-stack.md)).
+   **Caveat:** the best-researched small models (SANA, PixArt-Σ) are currently research-licensed. The
+   small-model track is therefore a *learning and research* track until a permissively licensed small
+   base is found or trained.
+
+## 4. Recommendations
+
+**Architecture.** Do not build a standalone application first. Use **Krita** (where you draw, with
+layers natively) + the **Krita AI Diffusion** plugin and **ComfyUI** (GPU execution, versionable
+workflow graphs) + **Blender** (staging, pose and depth) + a thin **Python "studio-core" library and
+CLI** of your own (character registry, story memory, provenance, chapter assembly) on **SQLite + files
+in git**. Add FastAPI or React only when a workflow proves painful without them. See [09](09-system-design.md).
+
+**Baseline models for the proof of concept, to be measured rather than assumed:**
+- (A) an SDXL-architecture anime checkpoint with a permissive licence, for its mature ControlNet ecosystem and 6–8 GB friendliness
+- (B) FLUX.2 klein 4B (Apache-2.0), for multi-reference editing
+- (C) Z-Image (Apache-2.0)
+- (D) as a cloud "upper-quality reference/teacher": Qwen-Image-Edit-2511 (Apache-2.0)
+
+**Use deterministic tools where they beat AI:**
+- panel layout and vertical assembly
+- lettering and speech balloons
+- flat-colour fills of closed line-art regions
+- palette enforcement
+- 3D camera and perspective
+- duplicate detection
+- provenance tracking
+
+**Writing.** Use hosted frontier LLMs (Claude, GPT) for creative and critical work. Use a small local
+model (e.g. Qwen3 4B/8B, Apache-2.0 [V]) for extraction, tagging and continuity checks. Story memory
+lives in structured Markdown/YAML in git, with a retrieval index. Use no knowledge-graph database until
+plain structures fail.
+
+**Training (first candidates, only after the proof of concept):**
+1. Character LoRAs on the chosen base.
+2. A small identity verifier (fine-tuned on crops of your own characters).
+3. A small line-cleanup or colour-region model trained on pairs you generate.
+
+No foundation-model training.
+
+## 5. What happens next
+
+1. **You:** send the exact GPU model and VRAM, CPU, RAM and free SSD space. Doc [10](10-hardware-and-cost.md) has placeholders for them.
+2. **Weeks 1–4:** set up the environment, learn Krita basics, write the proof-of-concept scene, and design two characters (with AI help, and your own sketches in parallel).
+3. **Weeks 5–9:** run the [proof of concept](14-poc-plan.md) with 2–3 workflow variants and record time, VRAM and the corrections each needed.
+4. **Week 10:** decision review. Pick the base model, and fine-tune only the stage that cost the most correction time.
+
+## 6. The decisions that matter most (see [decision log](../decision-log.md))
+
+| ID | Decision | Status |
+|---|---|---|
+| D-001 | Krita + ComfyUI + Blender + thin Python core, not a standalone app | Proposed |
+| D-002 | Use only permissively licensed models in the "production lane". Keep a separate "research lane" for non-commercial models. | Proposed |
+| D-003 | No training before the proof-of-concept baseline | Proposed (your request) |
+| D-004 | Hybrid LLM setup: hosted for creative work, local for narrow tasks | Proposed |
+| D-005 | Treat the sub-600M generator as a research track. Production uses whatever passes the benchmark. | Proposed |
+| D-006 | Deterministic-first for flats, lettering, layout and assembly | Proposed |

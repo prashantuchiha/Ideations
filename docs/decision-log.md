@@ -1,0 +1,40 @@
+# Decision Log
+
+Format: ID · date · status (Proposed / Accepted / Superseded / Rejected) · decision · alternatives · evidence · how to falsify.
+Your acceptance turns *Proposed* into *Accepted*. Revisit when new evidence arrives.
+
+---
+
+### D-001 · 2026-12-17 · Proposed
+**Decision:** Build on Krita (+ AI Diffusion plugin) + ComfyUI + Blender, glued by a thin Python `studio-core` with a CLI. No standalone app yet.
+**Alternatives:** standalone FastAPI + React app; ComfyUI-only; Krita-only.
+**Evidence:** Krita AI Diffusion already supports SDXL/Illustrious, Flux 2, Z-Image and Qwen models via ComfyUI [V]. Layers are native, and you need Krita to learn drawing anyway.
+**Falsify:** if after the proof of concept >30% of your time goes to moving files between tools, build a Krita plugin or a small UI.
+
+### D-002 · 2026-12-17 · Proposed
+**Decision:** Two lanes. *Production* = weights and outputs usable commercially (Apache-2.0 / OpenRAIL++-class, verified). *Research* = everything else. Final exports are blocked if a research-lane model contributed.
+**Evidence:** licence findings in doc 02 (NoobAI, FLUX dev-class, SANA, InsightFace restrictions).
+**Falsify:** n/a (risk control). Revisit if licences change.
+
+### D-003 · 2026-12-17 · Proposed (your stated preference)
+**Decision:** No custom training before the proof-of-concept baseline report (week 9).
+
+### D-004 · 2026-12-17 · Proposed
+**Decision:** Hybrid LLMs. Hosted (Claude/GPT) for creative and critical work. Local Apache-2.0 model (Qwen3 4–8B) via llama.cpp for extraction and linting. Story memory in files.
+**Falsify:** W1. If the local model's fact extraction F1 is < 0.85, move extraction to hosted as well.
+
+### D-005 · 2026-12-17 · Proposed
+**Decision:** Sub-600M generation is a time-boxed research track (S1–S5). Production uses the benchmark winner.
+**Falsify:** S1–S4 decision rule (doc 03 §4.3).
+
+### D-006 · 2026-12-17 · Proposed
+**Decision:** Deterministic-first for flats, palette, lettering, layout, assembly and provenance.
+**Falsify:** if deterministic flats need > 10 min/panel of manual fixing, add the region classifier or reference colouriser.
+
+### D-007 · 2026-12-17 · Proposed
+**Decision:** No knowledge-graph database. Use `facts.yaml` event logs + a fold function + embedding retrieval.
+**Falsify:** continuity queries needed in practice that can't be answered in < 50 lines of code.
+
+### D-008 · 2026-12-17 · Proposed
+**Decision:** Do not use InsightFace-based identity tools (InstantID, IP-Adapter-FaceID, PuLID) in the production lane.
+**Evidence:** non-commercial face-model weights [V/U]. Photo-face domain mismatch with stylised faces [E].

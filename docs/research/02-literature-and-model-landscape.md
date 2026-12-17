@@ -1,0 +1,185 @@
+# 02 — Literature Review and Model Landscape
+
+*Research pass 1, December 2026. Labels: [V] verified · [P] published claim · [K] background knowledge, not re-checked · [E] estimate · [U] unverified or conflicting.*
+
+> **Licence rule used throughout.** "Production lane" = weights *and* outputs usable for future
+> commercial publication. "Research lane" = learning and experiments only. Anything [U] is research
+> lane until the official licence text has been read.
+
+---
+
+## Part A — Comic-specific research
+
+### A1. Manga109 and Manga109-s (dataset)
+- **Source:** <https://manga109.github.io/manga109-project-website/en/> · HF: `hal-utokyo/Manga109`, `hal-utokyo/Manga109-s` · paper arXiv:2005.04425 (2020).
+- **Content:** 109 Japanese manga volumes with annotations (panels, text, faces, bodies) [K]. Manga109-s is the **87-volume subset approved for commercial use** [V].
+- **Licence [V]:**
+  - Full Manga109 is academic and non-commercial only.
+  - Manga109-s permits commercial use of *results of ML experiments, including pre-trained models*, on two conditions: no redistribution of the data, and published results must clearly state Manga109-s was used. Access is gated behind an application form.
+  - Contains decades-old works that may include content that does not meet current standards.
+- **Relevance:** **High** for panel, balloon and character *detectors*, layout priors, B/W line-art priors and learning exercises. **Low** for your colour manhwa style.
+- **Limitation:** Japanese B/W right-to-left page layout ≠ Korean colour vertical scroll.
+
+### A2. MAGI / Magiv2 / Magiv3 — "The Manga Whisperer" family (Oxford VGG)
+- **Sources:** CVPR 2024 (arXiv:2401.10224), ACCV 2024 "Tails Tell Tales" (arXiv:2408.00298), ICCV 2025 "From Panels to Prose" (arXiv:2503.23344). Code at `github.com/ragavsachdeva/magi`, weights at `huggingface.co/ragavsachdeva/magiv2`.
+- **Problem:** detects panels, text and characters and links them (speaker diarisation, character clustering) to produce transcripts. Magiv2 adds chapter-wide named characters [V]. The ICCV 2025 supplement reports Magiv3 has much higher character-detection precision than v2 [V].
+- **Architecture:** framed as a *graph generation* problem over detected boxes [V]. Detection transformer-style backbone [K/U].
+- **Licence [V]:** the HF card says "unrestricted use in personal, research, non-commercial and not-for-profit endeavours" → **research lane**.
+- **Relevance:** **Medium.** Useful for analysing comics, building a data pipeline, and as an architecture to learn from (detection + association). Not for the production lane.
+
+### A3. DiffSensei (CVPR 2025)
+- **Source:** arXiv:2412.07589. Code at `github.com/jianzongwu/DiffSensei`, dataset `huggingface.co/datasets/jianzongwu/MangaZero`.
+- **Problem:** customised manga generation with multiple characters and controllable layout.
+- **Architecture [V/P]:** diffusion image generator + a multimodal LLM acting as a "text-compatible identity adapter". It adjusts character features to panel-specific text cues, using masked cross-attention to place characters in layout boxes.
+- **Dataset [V]:** **MangaZero**, 43,264 B/W Japanese manga pages and 427,147 annotated panels.
+- **Licence:** code, weights and dataset terms **[U]**. Not found in this pass. MangaZero's source pages are published manga, so the rights chain is a serious question.
+- **Hardware:** an MLLM plus an SDXL-class diffusion model. Expect ≥24 GB for comfortable inference [E/U].
+- **Relevance:** **High as research** (the clearest published design for multi-character identity in panels). **Low as a production dependency** (B/W manga, unclear licence, heavy).
+
+### A4. Manga Generation via Layout-controllable Diffusion (Meituan, 2024)
+- **Source:** arXiv:2412.19303. Builds the **Manga109Story** dataset for text-to-manga [V].
+- **Relevance:** **Medium.** A reference design for layout-conditioned panel generation. Dataset derived from Manga109, so licence terms inherit.
+
+### A5. MangaFlow (May 2026)
+- **Source:** arXiv:2605.28173 (posted 27 May 2026, University of Tokyo authors) [V].
+- **Problem:** an end-to-end *agentic* story→manga framework. Stages are planning, scene segmentation, character grounding, layout construction, panel rendering, page composition and lettering [V].
+- **Key ideas [V]:** "story section memory" and explicit layout control. Introduces **MangaGen-MetaBench** (layout controllability, consistency, quality, lettering).
+- **Results [P]:** better layout adherence and cross-panel consistency than direct-generation baselines. Exact numbers not checked.
+- **Code / licence:** [U].
+- **Relevance:** **High for architecture.** It independently converges on the same decomposition this plan uses. Its benchmark design is worth borrowing for [doc 18-style evaluation](14-poc-plan.md).
+
+### A6. MangaNinja (CVPR 2025)
+- **Source:** arXiv:2501.08332. Code at `github.com/ali-vilab/MangaNinjia` (note the spelling).
+- **Problem:** reference-based **line-art colourisation** that follows the reference precisely [V].
+- **Architecture [V/P]:** diffusion-based. A *patch-shuffling* module forces correspondence learning between reference and target line art, and *point-driven control* gives user-specified colour matching. Built on a Stable Diffusion 1.5 dual-branch design [K/U].
+- **Licence:** [U]. Not found in this pass.
+- **Relevance:** **High** for Mode D (colouring). The point-control idea fits a human-in-the-loop UI well.
+
+### A7. MangaDiT (Aug 2025)
+- **Source:** arXiv:2508.09709 [V].
+- **Problem:** reference-guided line-art colourisation with *hierarchical attention* and dynamic attention weighting in a DiT. Trained with **LoRA** fine-tuning [V]. Evaluated on two benchmarks: small-motion and large pose change [V/P].
+- **Relevance:** **High as a training recipe template.** "Take a DiT base and LoRA-train a colourisation behaviour" is exactly the adaptation pattern you can afford.
+- **Code / licence:** [U].
+
+### A8. ColorFlow (TencentARC, Dec 2024) and Cobra (SIGGRAPH 2025)
+- **ColorFlow** (arXiv:2412.11815) does *retrieval-augmented sequence* colourisation, finding prior colour panels of the same character [V]. Weights released, including a Sketch_Shading model [V]. Licence: "see licence file" [U].
+- **Cobra** (arXiv:2504.12240) does efficient line-art colourisation using **200+ references** [V]. Weights on HF `JunhaoZhuang/Cobra`. Licence [U].
+- **Relevance:** **High.** "Retrieve previous panels of this character and colour consistently" is precisely the chapter-scale problem.
+
+### A9. StoryDiffusion (NeurIPS 2024 spotlight)
+- **Source:** arXiv:2405.01434. Code at `github.com/HVision-NKU/StoryDiffusion`.
+- **Architecture [V]:** **Consistent Self-Attention**, a *training-free* module that shares self-attention keys and values across images in a batch. Plug-in for SD1.5 and SDXL models.
+- **Licence:** [U].
+- **Relevance:** **Medium.** Good for quick storyboard variants. Batch-coupled consistency doesn't scale to a 1,000-panel series. It is a learning exercise in attention manipulation.
+
+### A10. Multi-character identity: CharCom, StoryMaker, IR-Diffusion and others
+- **CharCom** (MMAsia '25, arXiv:2510.10135) gives each character an independently trained **rank-4 identity adapter**, composed at inference on a frozen backbone [V]. Code [U]. **Directly relevant**: it is the "per-character LoRA + composition" design formalised.
+- **StoryMaker** (arXiv:2409.12576) targets face, clothing, hair and body consistency. Code and weights available [V]. Licence and InsightFace dependency [U].
+- IR-Diffusion, Storynizor and IdentityStory are other multi-subject approaches. Code status [U].
+
+### A11. Qwen-Image-Layered (Dec 2025)
+- **Source:** arXiv:2512.15603. `github.com/QwenLM/Qwen-Image-Layered`, `huggingface.co/Qwen/Qwen-Image-Layered`.
+- **Problem [V]:** decomposes one RGB image into a variable number of **semantically separated RGBA layers** (2–8+, recursive). The demo exports **PSD**. Recommended resolution is 640.
+- **Licence [V]:** Apache-2.0 (official card).
+- **Relevance:** **High** for your "editable layers instead of a flat image" requirement. Size about 20B-class [U], so it belongs on a cloud or 24 GB tier.
+
+---
+
+## Part B — Base image-generation models
+
+| Model | Released | Architecture | Params | Licence (Dec 2026) | Lane | Local VRAM (inference) | Notes |
+|---|---|---|---|---|---|---|---|
+| **SD 1.5** | 2022 | Latent U-Net, CLIP-L text | ~0.86B U-Net [K] | CreativeML OpenRAIL-M [K] | Production* | 4 GB workable [K] | Huge ControlNet ecosystem. Aging quality. *Check each fine-tune's licence. |
+| **SDXL base** | 2023 | Latent U-Net, dual CLIP | **2.6B U-Net** [V via PixArt-Σ paper] | CreativeML OpenRAIL++-M [K] | Production* | 6–8 GB with fp16/offload [K/E] | Best ControlNet and LoRA tooling. |
+| Illustrious-XL | 2024 | SDXL fine-tune (Danbooru-trained) | 2.6B | Fair AI Public License 1.0-SD (share-alike), "discourages monetisation" [V]. Other mirrors say OpenRAIL [U]. | **Research** until clarified | as SDXL | Strongest anime SDXL family. Licence ambiguity plus Danbooru provenance. |
+| NoobAI-XL | 2024–25 | Illustrious fine-tune | 2.6B | **Prohibits any commercialisation incl. generated products** [V] | **Research only** | as SDXL | |
+| Animagine XL 4.0 | 2025 | SDXL fine-tune | 2.6B | CreativeML OpenRAIL++-M [V via secondary, U] | Production candidate | as SDXL | Verify card. Danbooru provenance. |
+| **PixArt-Σ** | 2024 (ECCV) | DiT, T5 text, weak-to-strong | **0.6B** [V] | OpenRAIL++, card says "research purposes" [V] | Research | ~8 GB incl. T5 offload [E] | Claims SDXL-competitive at 0.6B [P]. Ideal small-DiT learning platform. |
+| **SANA / SANA-1.5 / Sprint** | 2024–25 | Linear-attention DiT, 32× DC-AE, Gemma-2 text encoder [K] | **0.6B, 1.6B** [V] | NVIDIA Open Model License, card intent = research [V]. Older 512px variant CC BY-NC-SA [V]. Code Apache-2.0 [V]. | Research | 9 GB (0.6B), 12 GB (1.6B) on A100 tests. <8 GB quantised claimed [V] | Fastest sub-2B family. Sprint = few-step distilled. |
+| Lumina-Image 2.0 / **Neta Lumina** | 2025 | Lumina2 DiT, Gemma-2B text, Flux 16-ch VAE [V] | ~2.6B (Lumina 2) [U] | Official card Apache-2.0, mirrors FAIPL [U] | Candidate after check | ~10–12 GB [E] | Anime fine-tune. Licence must be confirmed. |
+| **Z-Image / Z-Image-Turbo** | Nov 2025 | Single-stream DiT (arXiv:2511.22699) | **6B** [V] | **Apache-2.0** [V] | **Production** | ~16 GB bf16, ~8 GB fp8 claimed [V/U] | LoRA on Turbo degrades distillation. Train on Base [V]. |
+| **FLUX.2 klein 4B** | 2026 | Rectified-flow transformer, Qwen3 text encoder [V] | **4B** [V] | **Apache-2.0** (4B and 4B Base) [V] | **Production** | ~13 GB (BFL). FP8 −40%, NVFP4 −55% [V] | Multi-reference editing (up to 4 refs) [V]. Base variant for LoRA. |
+| FLUX.2 klein 9B / FLUX.2 dev | 2025–26 | rectified-flow transformer | 9B / 32B [K] | Non-commercial weights. Outputs may be used commercially per licence v2.1 text [V] | Research | 16–24 GB+ | Serving the model commercially needs a BFL licence. |
+| FLUX.1 Kontext [dev] | 2025 | flow transformer, in-context editing | 12B [K] | FLUX.1 Non-Commercial [V] | Research | 12–24 GB with quantisation | Excellent editing, wrong licence. |
+| **Qwen-Image / Qwen-Image-Edit-2511** | 2025 | MMDiT | **~20B** [V for base] | **Apache-2.0** [V] | **Production** (heavy) | Q4 GGUF ~11.5 GB file, 16–24 GB suggested. 8 GB at Q2 with quality loss [V/U] | Best permissive *editing* model found. Upper-quality reference and teacher. |
+| Anima (CircleStone) | 2025–26 | – | – | Non-commercial [U] | Research | – | |
+
+**Reading the table:** the permissive production lane is **SDXL-architecture checkpoints (with
+licence verified), FLUX.2 klein 4B, Z-Image and Qwen-Image(-Edit/-Layered)**. The most interesting
+*small* models (PixArt-Σ, SANA) are research-lane. That shapes the small-model strategy in [03 §4](03-recommended-stack.md).
+
+**Dataset-provenance caveat [K].** Essentially every capable anime model was trained on scraped
+web or booru images whose artists did not consent. Danbooru-derived datasets put the liability on
+the user and require honouring opt-outs [V]. You cannot fully avoid inheriting this when using
+pretrained models. You *can* (a) avoid adding unconsented data in your own fine-tunes, (b) test for
+memorisation, and (c) disclose AI assistance honestly. This is an ethical position, not legal advice.
+
+---
+
+## Part C — Spatial and character conditioning
+
+| Method | Source | Idea | Training cost | Licence notes | Relevance |
+|---|---|---|---|---|---|
+| **ControlNet** | Zhang et al., ICCV 2023 [K] | Trainable copy of the encoder fed a condition (pose, depth, lineart, edges), joined via zero-initialised convs | ~0.36B for SD1.5, more for SDXL [K]. Trainable on 24 GB with tricks | Code Apache. Each checkpoint varies [K] | **Core.** Pose, depth and line-art control. |
+| T2I-Adapter / ControlNet-LoRA | 2023 [K] | Lightweight condition encoders (~77M) [K] | Cheap | varies | Sub-100M conditioning, matches your size interest. |
+| **IP-Adapter** | Ye et al. 2023 [K] | Decoupled cross-attention for image-prompt embeddings | ~22M adapter [K] | Code Apache. **FaceID variants depend on non-commercial InsightFace** [U, strongly indicated] | Style and reference conditioning. Avoid FaceID. |
+| InstantID / PuLID | 2024 | Face-ID embeddings + landmarks control | – | Code Apache. **InsightFace antelopev2 weights non-commercial** [V via Replicate readme] | **Avoid.** Licence, and photo-face models are poor on stylised faces [E]. |
+| **LoRA** | Hu et al. 2021 [K] | Low-rank update ΔW = BA on frozen weights | 2–50M params typical [K] | n/a | **Core** for character and style adapters. |
+| DreamBooth / Textual inversion | 2022 [K] | Fine-tune or token-learn a subject | – | n/a | Background. LoRA-DreamBooth is the practical form. |
+| Regional prompting / attention masks | community + papers [K] | Restrict each prompt or adapter to a mask region | none | n/a | **Core** for multi-character panels. |
+| Multi-reference editing (FLUX.2 klein, Qwen-Image-Edit) | 2025–26 [V] | Native in-context reference images | none | Apache for these two | **Core alternative** to per-character LoRA. Test in the proof of concept. |
+
+---
+
+## Part D — Specialised computer vision (mostly the small-model territory)
+
+| Task | Candidates | Size | Licence | Lane | Notes |
+|---|---|---|---|---|---|
+| Line extraction from colour art | **Anime2Sketch** [V MIT] · **MangaLineExtraction** [V MIT] · lineart_anime annotator [U] | tens of M [K] | MIT | Production | Training-pair generator (see [04](04-data-strategy.md)). |
+| Sketch simplification | Simo-Serra et al. 2016/2018 [K] | ~44M [K/U] | [U] | Research | Classic reference for rough→clean. Reimplementation project. |
+| Depth | **Depth Anything V2 Small** [V Apache-2.0]. Base/Large/Giant are **CC-BY-NC-4.0** [V] | ~25M (S) [K] | as stated | Small = production | Use Small, or Blender depth (exact). |
+| Pose | DWPose [U], RTMPose (MMPose, Apache) [K], OpenPose (non-commercial licence) [K] | 10–100M | as stated | RTMPose likely production | Stylised-anatomy accuracy must be tested. |
+| Segmentation | SAM 2 (Apache-2.0) [U, from memory] | 39M–224M [K] | – | likely production | Character and region masks. |
+| Panel / balloon / text detection | Magi (research lane). Train YOLO-style on Manga109-s (commercial-allowed with attribution) [E] | 3–25M | – | own model → production | Good *first custom model* project. |
+| Image embeddings / identity | DINOv2 (Apache-2.0 [U]), SigLIP / CLIP [K] | 21M (ViT-S) to 300M+ | – | – | Fine-tune contrastively on your characters → identity verifier. |
+| Super-resolution | Real-ESRGAN anime variant (BSD-3) [K] | ~17M [K] | BSD | Production | Final 2× upscale. |
+| Layer decomposition | Qwen-Image-Layered [V Apache] | ~20B [U] | Apache | Production (cloud/24 GB) | |
+
+---
+
+## Part E — Language models for the writing system
+
+| Model | Licence | Size | Lane / use |
+|---|---|---|---|
+| Hosted Claude / GPT (you have access) | Commercial API ToS | – | Creative drafting, critique, planning, storyboard proposals |
+| **Qwen3** dense 0.6B–32B, MoE 30B-A3B [V] | **Apache-2.0** [V] | 4B/8B fit 6–8 GB at Q4 [E] | Local extraction, tagging, continuity lint, JSON |
+| **Gemma 4** (Apr 2026) [V] | **Apache-2.0** [V] | various [U] | Alternative local model |
+| Gemma 3 [V] | custom Gemma terms, derivatives inherit [V] | 1B–27B | Avoid for fine-tunes you might distribute |
+
+The small LLM's limits [E, to test]: reliable at *extraction*
+("list every character in this scene and their outfit") and *classification*. Unreliable at
+*long-range plot reasoning* and *voice*. Hence the hybrid set-up (D-004).
+
+---
+
+## Part F — Ranking matrix (pre-benchmark, image base candidates)
+
+Scores 1–5, **[E] our judgement before any measurement**. The proof of concept replaces them with data.
+
+| Criterion (weight) | SDXL-anime (permissive ckpt) | FLUX.2 klein 4B | Z-Image | Qwen-Image-Edit-2511 | SANA 1.6B / PixArt-Σ |
+|---|---|---|---|---|---|
+| Artistic quality (×3) | 4 | 4 | 4 | 5 | 3 |
+| Character consistency (×3) | 3 (LoRA + IP-Adapter) | 4 (multi-ref) | 3 | 5 (edit-based) | 2 |
+| Controllability (×2) | **5** (ControlNets) | 3 | 3 | 4 | 3 |
+| Local hardware fit (×2) | **5** | 3 | 3 | 1 | 4 |
+| Fine-tuning feasibility (×2) | **5** | 4 (Base variant) | 3 | 2 | 4 |
+| Training and inference cost (×1) | 5 | 3 | 3 | 1 | 5 |
+| Licence (×3) | 3 (per checkpoint) | **5** | **5** | **5** | 1 |
+| Ecosystem (×1) | **5** | 3 | 3 | 4 | 2 |
+| Integration complexity (×1) | 5 | 4 | 4 | 3 | 3 |
+| Maintainability (×1) | 3 (aging arch) | 4 | 4 | 4 | 3 |
+| **Weighted total (/95)** | **78** | **73** | **68** | **71** | **53** |
+
+Interpretation: **SDXL-anime + ControlNet is the safest local baseline. FLUX.2 klein 4B is the
+strongest permissive challenger. Qwen-Image-Edit is the quality ceiling and teacher.** The decision
+should come from the proof-of-concept benchmark, not this table.
