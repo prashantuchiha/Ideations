@@ -67,8 +67,9 @@ Assumption: **₹88 per USD** (check current rate). Prices are third-party snaps
 | Known quirk | GTX 16-series cards often produce **NaN / black images in fp16** with Stable Diffusion. A Windows case study on this exact GPU reproduced it [V, blog]. The usual fix is fp32 for the U-Net and/or VAE (slower, more memory). | Run SD1.5 in fp32 (or fp32 VAE + upcast attention). Plan for that speed. |
 | Measured by others | SD1.5 512² on a 4 GB GTX 1650, full precision: **~3.8 s/it** → ~25 steps ≈ 95 s per image [P, single user report] | Local rough thumbnails: OK. Production panels: no. |
 | System RAM | **7.8 GB, 86% used at idle** | **The bigger bottleneck.** CPU offloading (needed for anything above SD1.5) needs free RAM you don't have. Krita + ComfyUI + browser will page to disk. |
-| Storage | C: SSD (RAID), D: HDD (RAID). Free space _pending_ | Keep models and ComfyUI on the SSD. HDD for archives only. |
-| CPU | 2.5 GHz Intel (model _pending_) | Fine for preprocessing scripts and small CPU models |
+| Laptop | **Acer Nitro 5 (bought 2020).** With GTX 1650 Ti + Intel UHD this is most likely the **AN515-55** (10th-gen Intel H-series). Exact model to be confirmed from the sticker underneath. | Upgrade options below assume AN515-55. |
+| Storage | C: SSD (RAID) with **>100 GB free**; D: HDD (RAID) | Enough. Local models need only ~20–30 GB [E] (SD1.5, 2–3 ControlNets, small CV models, a 4B LLM, Krita, Blender), because the big models live on the rented pod. HDD for archives and exported chapters. |
+| CPU | 2.5 GHz Intel (likely 10th-gen Core i5-10300H [U]) | Fine for preprocessing scripts and small CPU models |
 | OS | Windows 11 | Native ComfyUI and Krita. WSL2 only if training scripts need it. |
 
 ## 7. What this machine means for the plan
@@ -108,7 +109,11 @@ RunDiffusion's guide]. On RunPod, expose port 8188 or use an SSH tunnel. Don't s
 - **Rule:** always stop the pod when you finish. Log ₹ per session.
 
 ### Upgrade priorities (when you choose to)
-1. **RAM to 16 GB** (if the laptop has a free or replaceable SO-DIMM slot; check the model's spec sheet). Cheapest, highest-impact change. It makes Krita + Blender + ComfyUI co-exist and enables CPU offload. Roughly ₹3–5k [E, verify prices].
+1. **RAM: 8 GB → 16 GB (or 32 GB).** For the AN515-55: **2 × DDR4 SO-DIMM slots, user-replaceable, max 32 GB, runs at up to 2933 MHz** [V: Kingston, Laptopmedia teardown, iFixit guide. Crucial lists 64 GB, an outlier]. Check *Task Manager → Performance → Memory → "Slots used"*.
+   - If it says **1 of 2**: add one 8 GB DDR4-3200 stick (it runs at 2933) → **16 GB dual-channel**. This is the minimum worthwhile upgrade.
+   - **Better for this project:** 2 × 16 GB → **32 GB**. Krita, Blender and ComfyUI fit together, and SDXL becomes *possible* locally via CPU offload (slowly, minutes per image [E]) for occasional offline use.
+   - Prices change (DRAM prices rose sharply in 2025–26 [U]). Check current local prices before buying. Buy modules listed as compatible for AN515-55 on Crucial or Kingston.
+   - It's a 6-year-old machine. While the case is open, **clean the fans and consider re-applying thermal paste**. Long generation and training runs are sustained loads, and the GPU sits at 54 °C at idle.
 2. **A desktop GPU box later** (laptop GPUs can't be upgraded, and eGPU needs Thunderbolt support you likely don't have [U]). A used or new **12–16 GB NVIDIA card** (e.g. RTX 3060 12 GB, RTX 4060 Ti 16 GB) moves SDXL, klein 4B and most LoRA training local [E]. Do this only after the proof of concept shows cloud cost or latency is the real bottleneck.
 3. Until then, the cloud is cheaper than new hardware. ₹3,000/month for a year ≈ ₹36k, less than a 16 GB GPU box.
 

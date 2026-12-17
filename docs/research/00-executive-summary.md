@@ -125,7 +125,7 @@ Details: [10 §5–7](10-hardware-and-cost.md).
 
 ## 6. What happens next
 
-1. **You:** confirm free SSD space, the CPU model, and whether the RAM is upgradable (laptop model name). Tell me whether you have a drawing tablet.
+1. **You:** confirm the exact Nitro 5 model (sticker) and RAM "slots used". Then decide on the RAM upgrade (16 GB minimum, 32 GB preferred; the likely AN515-55 has 2 slots, max 32 GB). Tell me whether you have a drawing tablet.
 2. **Weeks 1–4:** set up the environment, learn Krita basics, write the proof-of-concept scene, and design two characters (with AI help, and your own sketches in parallel).
 3. **Weeks 5–9:** run the [proof of concept](14-poc-plan.md) with 2–3 workflow variants and record time, VRAM and the corrections each needed.
 4. **Week 10:** decision review. Pick the base model, and fine-tune only the stage that cost the most correction time.
