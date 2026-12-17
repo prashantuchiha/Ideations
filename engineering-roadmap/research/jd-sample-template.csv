@@ -1,0 +1,2 @@
+id,date_seen,company,company_type(bigtech/midsize/startup/research),country,role_category,title,url,yoe_min,degree_required,masters_preferred,lang_required(e.g. JLPT N2 / HSK / German B1 / none),visa_sponsorship(yes/no/unknown),java,python,c,cpp,go,rust,dsa_interview,lld,hld_distributed,concurrency,linux_os,databases,kubernetes_cloud,pytorch,cuda,onnx_tensorrt_quant,opencv,ros2,linear_algebra_3d,probability_estimation,control,hw_protocols,other_notable_skills,notes
+1,2026-12-,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
